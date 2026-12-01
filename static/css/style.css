@@ -1,12 +1,27 @@
-/* Grundlayout */
+
+/* ========================================= */
+/* GRUNDLAYOUT */
+/* ========================================= */
+
+html,
 body {
+    width: 100%;
+    height: 100%;
     margin: 0;
+    padding: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
     background-color: #111;
     color: #fff;
+    overflow: hidden;
 }
 
-/* Karten */
+/* ========================================= */
+/* KARTEN */
+/* ========================================= */
+
 .card {
     background-color: #222;
     border-radius: 12px;
@@ -16,12 +31,18 @@ body {
     text-align: center;
 }
 
-/* Emojis */
+/* ========================================= */
+/* EMOJIS */
+/* ========================================= */
+
 .emoji {
     font-family: 'Noto Color Emoji', Arial, sans-serif;
 }
 
-/* Spritpreise */
+/* ========================================= */
+/* SPRITPREISE */
+/* ========================================= */
+
 .sprit-alias {
     font-weight: bold;
     margin-top: 15px;
@@ -31,31 +52,48 @@ body {
     margin-left: 10px;
 }
 
-/* Swiper */
+/* ========================================= */
+/* SWIPER */
+/* ========================================= */
+
 .swiper {
     width: 100vw;
     height: 100vh;
+    overflow: hidden;
 }
 
-/* Wetter Slide: keine Scrollbar */
+.swiper-slide {
+    box-sizing: border-box;
+}
+
+/* ========================================= */
+/* WETTER */
+/* ========================================= */
+
 .wetter-slide {
     overflow: hidden;
     -webkit-user-select: none;
     user-select: none;
 }
 
-/* Sprit Slide: Scrollen per Finger */
+/* ========================================= */
+/* SPRITPREISE-SLIDE */
+/* ========================================= */
+
 .sprit-slide {
     -webkit-user-select: none;
     user-select: none;
-    touch-action: pan-y; /* vertikales Scrollen erlauben */
+    touch-action: pan-y;
 }
 
-/* Scrollbarer Container für Spritpreise */
+/* ========================================= */
+/* SCROLLBARE BEREICHE */
+/* ========================================= */
+
 .scrollable {
     max-height: 80vh;
     overflow-y: auto;
-    -webkit-overflow-scrolling: touch; /* smooth scrolling auf Touchscreens */
+    -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -63,13 +101,412 @@ body {
     padding-right: 10px;
 }
 
-/* Scrollbar unsichtbar */
 .scrollable::-webkit-scrollbar {
-    width: 0px;
+    width: 0;
 }
+
 .scrollable::-webkit-scrollbar-thumb {
     background: transparent;
 }
+
 .scrollable::-webkit-scrollbar-track {
     background: transparent;
+}
+
+/* ========================================= */
+/* GRAFANA SOLAR FLOW */
+/* ========================================= */
+
+.solar-slide {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.solar-grafana-card {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.grafana-container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.grafana-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    pointer-events: none;
+}
+
+/* ========================================= */
+/* GRAFANA TEMPERATUREN */
+/* BEIDE PANELS AUF EINER SEITE */
+/* ========================================= */
+
+.temperatur-slide {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* ========================================= */
+/* HAUPTCONTAINER */
+/* ========================================= */
+
+.temperatur-grafana-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* ========================================= */
+/* OBERER BEREICH: GAUGES */
+/* PANEL-ID 2 */
+/* ========================================= */
+
+.temperatur-gauges {
+    flex: 0 0 38%;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* ========================================= */
+/* UNTERER BEREICH: GRAPHEN */
+/* PANEL-ID 1 */
+/* ========================================= */
+
+.temperatur-graphen {
+    flex: 0 0 62%;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* ========================================= */
+/* GRAFANA IFRAMES */
+/* ========================================= */
+
+.temperatur-gauges iframe,
+.temperatur-graphen iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+
+    /* Keine Bedienung innerhalb von Grafana */
+    pointer-events: none;
+}
+
+/* ========================================= */
+/* ALLGEMEINE IFRAME-EINSTELLUNGEN */
+/* ========================================= */
+
+iframe {
+    box-sizing: border-box;
+}
+
+/* ========================================= */
+/* SMARTPHONE-ANPASSUNGEN */
+/* NUR SCHMALE DISPLAYS IM HOCHFORMAT */
+/* ========================================= */
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    /* ------------------------------------- */
+    /* GRUNDLAYOUT HANDY */
+    /* ------------------------------------- */
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .swiper {
+        width: 100%;
+        height: 100dvh;
+    }
+
+    .swiper-slide {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    /* ------------------------------------- */
+    /* KARTEN HANDY */
+    /* ------------------------------------- */
+
+    .card {
+        width: calc(100% - 20px);
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    /* ------------------------------------- */
+    /* STARTSEITE HANDY */
+    /* ------------------------------------- */
+
+    .startpage-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .startpage-box {
+        padding: 10px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .time-display {
+        font-size: 2.5em;
+    }
+
+    .day-display {
+        font-size: 1.2em;
+    }
+
+    .date-display {
+        font-size: 1.1em;
+    }
+
+    .box-title {
+        font-size: 1.1em;
+    }
+
+    .box-value {
+        font-size: 1.5em;
+        overflow-wrap: anywhere;
+    }
+
+    .box-sub {
+        font-size: 1em;
+    }
+
+    /* ------------------------------------- */
+    /* WETTER HANDY */
+    /* ------------------------------------- */
+
+    .wetter-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .wetter-frame {
+        min-width: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    /* ------------------------------------- */
+    /* SENSOREN HANDY */
+    /* ------------------------------------- */
+
+    .sensor-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .sensor-left-column {
+        display: grid;
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+
+    .sensor-middle-column,
+    .sensor-right-column {
+        display: flex;
+        min-width: 0;
+    }
+
+    .sensor-box {
+        padding: 10px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .sensor-name {
+        font-size: 1.1em;
+    }
+
+    .sensor-value {
+        font-size: 1.1em;
+    }
+
+    /* ------------------------------------- */
+    /* SPRITPREISE HANDY */
+    /* ------------------------------------- */
+
+    .sprit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .station-box {
+        padding: 10px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .station-name {
+        font-size: 1em;
+    }
+
+    .fuel {
+        font-size: 0.95em;
+    }
+
+    /* ------------------------------------- */
+    /* SCROLLBARE INHALTE HANDY */
+    /* ------------------------------------- */
+
+    .scrollable {
+        max-height: 75dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+    }
+
+    /* ------------------------------------- */
+    /* GRAFANA SOLAR FLOW HANDY */
+    /* ------------------------------------- */
+
+    .solar-slide {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .solar-grafana-card {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .grafana-container {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .grafana-container iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: none;
+        pointer-events: none;
+    }
+
+    /* ------------------------------------- */
+    /* GRAFANA TEMPERATUREN HANDY */
+    /* ------------------------------------- */
+
+    .temperatur-slide {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .temperatur-grafana-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Gauges oben: 45 % */
+
+    .temperatur-gauges {
+        flex: 0 0 45%;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Graphen unten: 55 % */
+
+    .temperatur-graphen {
+        flex: 0 0 55%;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .temperatur-gauges iframe,
+    .temperatur-graphen iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        pointer-events: none;
+    }
+
+    /* ------------------------------------- */
+    /* UHR HANDY */
+    /* ------------------------------------- */
+
+    .clock {
+        font-size: 1.2em;
+        top: 5px;
+        right: 5px;
+        padding: 4px 8px;
+    }
 }
