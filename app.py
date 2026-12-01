@@ -1,3 +1,4 @@
+pi@Bildschirm:~/panel-app $ cat app.py 
 
 from flask import Flask, render_template, jsonify
 import mysql.connector
